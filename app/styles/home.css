@@ -52,7 +52,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:spa
 .btn .drop{position:absolute;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.4) 42%,rgba(255,255,255,0) 70%)}
 
 @media(max-width:700px){.meta{grid-template-columns:1fr 1fr}.meta>span:last-child{display:none}}
-.mani{padding:12vh 4vw;display:grid;grid-template-columns:1fr 3fr;gap:4vw;align-items:start;min-height:100svh}.mani p{font-size:clamp(2rem,min(4.8vw,6.2svh),5rem);line-height:1.02;max-width:19ch}
+.mani{padding:12vh 4vw;display:grid;grid-template-columns:1fr 3fr;gap:4vw;align-items:start;min-height:100svh}.mani p{font-size:clamp(2rem,min(4.8vw,8svh),5.5rem);line-height:1.02;max-width:22ch}
 .mani .lab{display:block;padding-top:1.2em;border-top:1px solid}.mani .sig{display:block;margin-top:6vh;font-weight:600}@media(max-width:760px){.mani{grid-template-columns:1fr;min-height:0}}.js .mani .wd{color:var(--g)}
 .mq{background:var(--k);color:var(--w);overflow:hidden;padding:3vw 0;white-space:nowrap}
 .mq>div{display:inline-flex;will-change:transform}.mq span{font:italic 900 clamp(3rem,9vw,8.5rem)/1 MS,A;font-stretch:125%;padding-right:.4em}
