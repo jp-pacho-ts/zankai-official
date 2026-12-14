@@ -1,0 +1,16 @@
+/* about page styles */
+.story{display:grid;grid-template-columns:1fr 3fr;gap:4vw;align-items:start}.story .lab{border-top:1px solid;padding-top:1.2em}
+.me{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-top:6vh}
+.pf{position:relative;aspect-ratio:880/1107;max-height:84vh;margin:0 auto;overflow:hidden;background:#fff}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s ease}.pf img.on{opacity:1}
+.pt figcaption{display:flex;justify-content:space-between;gap:16px;border-top:1px solid;padding-top:12px;margin-top:14px}
+.pt .th{display:none}@media(hover:none){.pt .hv{display:none}.pt .th{display:inline}}.mt h2{font-size:clamp(2.6rem,5vw,5.4rem);margin:18px 0 24px}.mt .lead{margin-bottom:34px}
+.pr{border-top:1px solid #fff;padding:3.2vh 0;display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:center;cursor:default}.pr:last-child{border-bottom:1px solid #fff}
+.pr h3{font:800 clamp(2rem,5vw,5rem)/.95 A,sans-serif;letter-spacing:-.045em;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.pr p{font-size:1.15rem;max-width:36ch;opacity:.35;transition:opacity .5s}
+.pr:hover h3,.pr:focus h3{transform:translateX(2vw)}.pr:hover p,.pr:focus p{opacity:1}
+.place{text-align:center;display:grid;gap:4vh;justify-items:center}.place .big{font:800 clamp(4rem,15vw,15rem)/.85 A,sans-serif;letter-spacing:-.055em}.place p{font-size:1.3rem}
+.sk{display:flex;flex-wrap:wrap;gap:10px}.sk span{border:1px solid;border-radius:99px;padding:12px 20px;font-weight:600;font-size:1.05rem}
+.why{display:grid;grid-template-columns:1fr 3fr;gap:4vw;align-items:start;padding-top:4vh}.why>.lab{border-top:1px solid;padding-top:1.2em}.why .h2{max-width:13ch;margin-bottom:5vh}.why .lead{font-size:1.25rem;max-width:44ch}
+.dv{list-style:none;counter-reset:d;display:grid;grid-template-columns:repeat(3,1fr);gap:0 3vw}.dv li{counter-increment:d;border-top:1px solid;padding:3vh 0 4vh}.dv li:before{content:counter(d,decimal-leading-zero);font-weight:800;display:block;margin-bottom:2.4vh}.dv b{display:block;font:800 clamp(1.3rem,2vw,1.9rem)/1.1 A,sans-serif;letter-spacing:-.03em;margin-bottom:10px}.dv span{color:var(--m);display:block;max-width:34ch}
+@media(max-width:760px){.why,.dv{grid-template-columns:1fr}}
+@media(max-width:760px){.story,.pr,.me{grid-template-columns:1fr}.pr p{opacity:1}.pf{max-height:none}}

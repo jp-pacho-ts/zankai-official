@@ -1,0 +1,8 @@
+/* services page styles */
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 4vw 12vh}.jump a{border:1px solid;border-radius:18px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;font:800 clamp(1.4rem,2.2vw,2.2rem)/1 A,sans-serif;letter-spacing:-.03em;transition:background .4s,color .4s}
+.jump a:hover{background:#000;color:#fff}.jump a span{font:600 .82rem A}
+.svx{padding:16vh 4vw 8vh;overflow:hidden}.svh{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end;margin-bottom:9vh}.svh h2{font-size:clamp(3.4rem,10vw,10.5rem)}.lead{font-size:1.25rem;max-width:40ch}
+.svg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw;border-top:1px solid;padding-top:4vh}.ls{list-style:none;margin-top:16px}.ls li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:1.05rem}.inv .ls li{border-color:#333}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{border:1px solid;border-radius:99px;padding:9px 16px;font-weight:600}
+.bigw{white-space:nowrap;margin-top:10vh;font:900 italic clamp(5rem,15vw,15rem)/1 MS,A,sans-serif;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill}.inv .bigw{color:#000;-webkit-text-stroke-color:#fff}.bigw span{padding-right:.3em}
+@media(max-width:760px){.jump{grid-template-columns:1fr 1fr}.svh,.svg{grid-template-columns:1fr}}
