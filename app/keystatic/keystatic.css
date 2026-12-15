@@ -1,0 +1,40 @@
+/* shadcn look (zinc) for the Keystatic admin, through its own theme variables. light-dark() follows its theme switch.
+   The doubled class outranks Keystatic's own rules, which load later. */
+.kui-theme.kui-theme {
+  --kui-color-background-canvas: light-dark(#fff, #09090b);
+  --kui-color-background-surface: light-dark(#fafafa, #18181b);
+  --kui-color-background-surface-secondary: light-dark(#f4f4f5, #27272a);
+  --kui-color-background-surface-tertiary: light-dark(#e4e4e7, #3f3f46);
+  --kui-color-background-accent-emphasis: light-dark(#18181b, #fafafa);
+  --kui-color-foreground-on-emphasis: light-dark(#fff, #18181b);
+  --kui-color-foreground-accent: light-dark(#18181b, #fafafa);
+  --kui-color-foreground-neutral: light-dark(#18181b, #fafafa);
+  --kui-color-foreground-neutral-emphasis: light-dark(#09090b, #fff);
+  --kui-color-foreground-neutral-secondary: light-dark(#63636b, #a1a1aa);
+  --kui-color-border-neutral: light-dark(#e4e4e7, #27272a);
+  --kui-color-border-muted: light-dark(#e4e4e7, #27272a);
+  --kui-color-alias-border-idle: light-dark(#d4d4d8, #3f3f46);
+  --kui-color-alias-border-focused: light-dark(#18181b, #d4d4d8);
+  --kui-color-alias-focus-ring: light-dark(#71717a, #a1a1aa);
+  --kui-color-alias-foreground-selected: light-dark(#18181b, #fafafa);
+  --kui-color-alias-background-selected: light-dark(#f4f4f5, #27272a);
+  --kui-color-alias-background-selected-hovered: light-dark(#e4e4e7, #3f3f46);
+  --kui-color-scale-indigo9: light-dark(#18181b, #fafafa);
+  --kui-color-scale-indigo10: light-dark(#3f3f46, #d4d4d8);
+}
+/* Main buttons: rounded rectangles instead of pills. */
+.kui\:Button.kui\:Button { border-radius: 6px; }
+/* The edit form sits in a centred card. */
+:is(#item-edit-form, #item-create-form, #singleton-form) [data-scrollable] > div {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 28px;
+  background: var(--kui-color-background-canvas);
+  border: 1px solid var(--kui-color-border-neutral);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05);
+}
+@media (max-width: 800px) {
+  :is(#item-edit-form, #item-create-form, #singleton-form) [data-scrollable] > div { margin: 12px; padding: 18px; }
+}

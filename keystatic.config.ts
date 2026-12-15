@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { config, fields, collection, singleton } from '@keystatic/core';
 
 const text = (label: string, description?: string) => fields.text({ label, description });
@@ -8,6 +9,7 @@ const titled = (label: string, opts: { min?: number; max?: number } = {}) =>
     label, itemLabel: (p) => p.fields.title.value, validation: opts.min ? { length: opts } : undefined,
   });
 const order = fields.integer({ label: 'Order', description: 'Lower numbers show first.', defaultValue: 0 });
+const slug = { label: 'ID', description: 'Filled in automatically. Best left alone.' };
 const seo = (label: string) => fields.object({ title: text('Title'), description: para('Description') }, { label });
 
 export default config({
@@ -15,7 +17,15 @@ export default config({
   storage: process.env.NODE_ENV === 'development'
     ? { kind: 'local' }
     : { kind: 'github', repo: 'jp-pacho-ts/zankai-official' },
-  ui: { brand: { name: 'ZANKAI' } },
+  ui: {
+    brand: { name: 'ZANKAI', mark: () => createElement('img', { src: '/icon', alt: '', width: 24, height: 24, style: { borderRadius: 6 } }) },
+    navigation: {
+      Pages: ['home', 'about', 'contact'],
+      'Services and prices': ['services', 'packages', 'faq'],
+      Portfolio: ['projects', 'testimonials'],
+      Settings: ['settings', 'seo'],
+    },
+  },
   singletons: {
     settings: singleton({
       label: 'Site settings', path: 'content/settings',
@@ -59,13 +69,13 @@ export default config({
       },
     }),
     seo: singleton({
-      label: 'SEO', path: 'content/seo',
+      label: 'Google search (SEO)', path: 'content/seo',
       schema: { home: seo('Home'), work: seo('Work'), services: seo('Services'), about: seo('About'), contact: seo('Contact') },
     }),
   },
   collections: {
     services: collection({
-      label: 'Services', path: 'content/services/*', slugField: 'title',
+      label: 'Services', path: 'content/services/*', slugField: 'title', columns: ['title', 'startingPrice', 'timeline', 'order'],
       schema: {
         title: fields.slug({ name: { label: 'Title' }, slug: { label: 'Anchor', description: 'Used in the page link, e.g. /services#design' } }),
         summary: para('Summary'),
@@ -78,9 +88,9 @@ export default config({
       },
     }),
     packages: collection({
-      label: 'Pricing packages', path: 'content/packages/*', slugField: 'name',
+      label: 'Pricing packages', path: 'content/packages/*', slugField: 'name', columns: ['name', 'price', 'timeline', 'featured', 'order'],
       schema: {
-        name: fields.slug({ name: { label: 'Name' } }),
+        name: fields.slug({ name: { label: 'Name' }, slug }),
         price: text('Starting price', 'e.g. ₱35,000, ₱100,000+ or ₱2,500/mo'),
         included: list("What's included"),
         timeline: text('Timeline'),
@@ -89,9 +99,9 @@ export default config({
       },
     }),
     projects: collection({
-      label: 'Projects', path: 'content/projects/*', slugField: 'name',
+      label: 'Projects', path: 'content/projects/*', slugField: 'name', columns: ['name', 'type', 'isSample', 'order'],
       schema: {
-        name: fields.slug({ name: { label: 'Name' } }),
+        name: fields.slug({ name: { label: 'Name' }, slug }),
         type: text('Type', 'e.g. Online store'),
         brief: para('Brief'),
         designedFor: text('Designed for'),
@@ -104,18 +114,18 @@ export default config({
       },
     }),
     testimonials: collection({
-      label: 'Testimonials', path: 'content/testimonials/*', slugField: 'name',
+      label: 'Testimonials', path: 'content/testimonials/*', slugField: 'name', columns: ['name', 'business'],
       schema: {
         quote: para('Quote'),
-        name: fields.slug({ name: { label: 'Name' } }),
+        name: fields.slug({ name: { label: 'Name' }, slug }),
         business: text('Business'),
         photo: fields.image({ label: 'Photo', directory: 'public/img/testimonials', publicPath: '/img/testimonials/' }),
         project: fields.relationship({ label: 'Project', collection: 'projects' }),
       },
     }),
     faq: collection({
-      label: 'FAQ', path: 'content/faq/*', slugField: 'question',
-      schema: { question: fields.slug({ name: { label: 'Question' } }), answer: para('Answer'), order },
+      label: 'FAQ', path: 'content/faq/*', slugField: 'question', columns: ['question', 'order'],
+      schema: { question: fields.slug({ name: { label: 'Question' }, slug }), answer: para('Answer'), order },
     }),
   },
 });
