@@ -1,0 +1,36 @@
+story: >-
+  I started as a full-stack developer, building both what people see and the systems behind it. ZANKAI offers that
+  same work straight to businesses: one person who designs your site, builds it, launches it and looks after it.
+howIWork:
+  - title: You talk to the builder
+    text: >-
+      Every message reaches the person writing the code, so nothing gets lost between a salesperson, a designer and a
+      developer.
+  - title: Phones first
+    text: Most of your customers will meet your business on a phone, so that is where every design starts.
+  - title: Fast by default
+    text: Pages are kept light so they open quickly, even on slow mobile data.
+  - title: Plain language
+    text: No jargon in calls or updates. You always know what is done and what comes next.
+whatYouGet:
+  - title: A clear plan up front
+    text: What will be built, when it will be ready and what it costs, agreed before any work starts.
+  - title: Progress you can see
+    text: Regular updates in plain language and previews you can click through, not just promises.
+  - title: A site built to perform
+    text: Fast, designed for phones first and ready to be found in search.
+  - title: Launch, handled
+    text: Set up on your own domain, tested and live, with nothing technical left for you to do.
+  - title: A proper handover
+    text: Admin access and a simple guide, so you can update the basics yourself.
+  - title: Support from the builder
+    text: Fixes and new features after launch, from the person who wrote the code.
+skills:
+  - Web design
+  - Front end
+  - Back end
+  - Databases
+  - Online stores
+  - Dashboards
+  - Booking systems
+  - Hosting and launch

@@ -1,0 +1,12 @@
+name: Northline
+type: Online store
+brief: >-
+  A small brand selling everyday carry goods. The brief: a fast shop that feels premium on a phone, where adding to
+  the cart takes one tap.
+designedFor: Phones first, then desktop
+includes: Product pages, cart, checkout flow
+images: []
+url: northline.shop
+liveUrl: ''
+isSample: true
+order: 1

@@ -1,5 +1,10 @@
-/* Generated from the original static markup; edit freely. */
-export default function HomeBody() {
+/* Generated from the original static markup; edit freely. Text comes from content/ (edit it at /keystatic). */
+import { reader, settings, sorted } from '@/app/content';
+import ContactLinks from './ContactLinks';
+import Testimonials from './Testimonials';
+
+export default async function HomeBody() {
+  const [s, h, packages, faq] = await Promise.all([settings(), reader.singletons.home.readOrThrow(), sorted('packages'), sorted('faq')]);
   return (
     <>
 
@@ -8,21 +13,18 @@ export default function HomeBody() {
 <header><a href="#top" className="wm"><img src="/img/logo-white.png" alt="ZANKAI" /></a>
 <button id="mb" className="mag" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span className="ln a"><i></i></span><span className="ln b"><i></i></span></button><i id="prog"></i></header>
 <nav id="menu" aria-label="Main"><ul><li><span className="mask"><a href="/" aria-current="page">Home</a></span></li><li><span className="mask"><a href="/work">Work</a></span></li><li><span className="mask"><a href="/services">Services</a></span></li><li><span className="mask"><a href="/about">About</a></span></li><li><span className="mask"><a href="/contact">Contact</a></span></li></ul>
-<div className="mfoot lab"><span>Independent web design and development studio</span><span>Tacloban, Philippines, <span className="clk2"></span></span><a className="btn mag" href="#contact">Start a project</a></div></nav>
+<div className="mfoot lab"><span>Independent web design and development studio</span><span>{s.location}, <span className="clk2"></span></span><a className="btn mag" href="#contact">Start a project</a></div></nav>
 <section className="hero" id="top"><canvas id="lq" aria-hidden="true"></canvas>
-<div className="meta lab"><span>Web design and development studio</span><span>Tacloban, Philippines, <span id="clk">local time</span></span><span>Taking new projects</span></div>
-<h1 className="serif"><span className="mask"><span>A website</span></span><span className="mask r"><span>that works</span></span><span className="mask"><span>as hard as you.</span></span></h1>
-<div className="hb"><p className="up">Design, development and launch from one developer. You talk directly to the person building your site, from the first idea to launch day and after.</p>
+<div className="meta lab"><span>Web design and development studio</span><span>{s.location}, <span id="clk">local time</span></span><span>{s.takingProjects ? 'Taking new projects' : 'Booked up for now'}</span></div>
+<h1 className="serif">{h.heroLines.map((l, i) => <span key={i} className={i === 1 ? 'mask r' : 'mask'}><span>{l}</span></span>)}</h1>
+<div className="hb"><p className="up">{h.subheading}</p>
 <a className="btn mag up" href="#contact">Start a project</a></div></section>
 <section className="mani"><span className="lab">Why ZANKAI</span>
-<div><p className="serif" id="ink">Agencies pass your project from sales to design to code, and something gets lost at every hand-off. Here, one person plans it, designs it, builds it and keeps it running. You always know who to message.</p><span className="lab sig">Founder and developer, ZANKAI</span></div></section>
+<div><p className="serif" id="ink">{h.whyText}</p><span className="lab sig">Founder and developer, ZANKAI</span></div></section>
 <div className="mq" aria-hidden="true"><div><span>Design</span><span>Develop</span><span>Launch</span><span>Support</span><span>Design</span><span>Develop</span><span>Launch</span><span>Support</span></div></div>
 <section className="cmp"><h2 className="serif split">Why work with one developer</h2><div>
 <div className="cr hd"><span></span><span>A typical agency</span><span>ZANKAI</span></div>
-<div className="cr"><span className="q">Who you talk to</span><span className="o">An account manager who passes it on</span><span className="z">The developer building your site</span></div>
-<div className="cr"><span className="q">Asking for a change</span><span className="o">A ticket, a queue, a meeting</span><span className="z">One message, handled directly</span></div>
-<div className="cr"><span className="q">Who knows your project</span><span className="o">Several people, each a piece</span><span className="z">One person, all of it</span></div>
-<div className="cr"><span className="q">After launch</span><span className="o">A support desk that is new to your site</span><span className="z">The person who wrote the code</span></div></div></section>
+{h.compareRows.map((r, i) => <div key={i} className="cr"><span className="q">{r.question}</span><span className="o">{r.agency}</span><span className="z">{r.zankai}</span></div>)}</div></section>
 <section id="work" data-cursor="Scroll"><div className="wk">
 <div className="wl"><span className="lab">Sample builds, with made-up data</span>
 <div className="wts">
@@ -54,33 +56,23 @@ export default function HomeBody() {
 </div></div></div></div></div>
 </div></section>
 <section id="services" className="inv"><h2 className="serif split">What I can build for you</h2><div className="acc">
-<div className="pn on" tabIndex={0} role="button" aria-expanded="true"><div className="pbg" aria-hidden="true"><span>Web design</span><span>Web design</span></div><span className="pv" aria-hidden="true">Web design</span><span className="pk" aria-hidden="true">+</span>
-<div className="pc"><h3>Web design</h3><p>A look that makes your business feel trustworthy at first glance. You approve every screen before any code is written.</p><ul><li>Phone-first layouts</li><li>Clickable preview to review</li><li>Brand colours and type applied</li></ul></div></div>
-<div className="pn" tabIndex={0} role="button" aria-expanded="false"><div className="pbg" aria-hidden="true"><span>Websites</span><span>Websites</span></div><span className="pv" aria-hidden="true">Websites</span><span className="pk" aria-hidden="true">+</span>
-<div className="pc"><h3>Websites</h3><p>Fast sites that work on every phone and help customers find you in search, from one landing page to a full online store.</p><ul><li>Business sites and landing pages</li><li>Online stores</li><li>Search basics set up</li></ul></div></div>
-<div className="pn" tabIndex={0} role="button" aria-expanded="false"><div className="pbg" aria-hidden="true"><span>Software</span><span>Software</span></div><span className="pv" aria-hidden="true">Software</span><span className="pk" aria-hidden="true">+</span>
-<div className="pc"><h3>Software</h3><p>Tools that take repetitive work off your plate: bookings, inventory, dashboards and connections between the apps you already use.</p><ul><li>Dashboards and admin panels</li><li>Booking and inventory systems</li><li>Connections to the tools you use</li></ul></div></div>
-<div className="pn" tabIndex={0} role="button" aria-expanded="false"><div className="pbg" aria-hidden="true"><span>Support</span><span>Support</span></div><span className="pv" aria-hidden="true">Support</span><span className="pk" aria-hidden="true">+</span>
-<div className="pc"><h3>Support</h3><p>Changes, fixes and new features after launch, handled by the person who built it.</p><ul><li>Fixes and updates</li><li>New features as you grow</li><li>Hosting help</li></ul></div></div>
+{h.serviceSummaries.map((v, i) => <div key={i} className={i ? 'pn' : 'pn on'} tabIndex={0} role="button" aria-expanded={i ? 'false' : 'true'}><div className="pbg" aria-hidden="true"><span>{v.title}</span><span>{v.title}</span></div><span className="pv" aria-hidden="true">{v.title}</span><span className="pk" aria-hidden="true">+</span>
+<div className="pc"><h3>{v.title}</h3><p>{v.text}</p><ul>{v.points.map((p, j) => <li key={j}>{p}</li>)}</ul></div></div>)}
 </div></section>
 <section id="process"><div className="pin"><span className="lab">From first message to launch, in four steps</span><div className="dig" aria-hidden="true"><div><span>01</span><span>02</span><span>03</span><span>04</span></div></div></div>
-<div className="steps"><div className="rail" aria-hidden="true"><b></b></div><div className="st"><h3>Talk</h3><p>Tell me about your business, your customers, your budget and your deadline.</p></div>
-<div className="st"><h3>Design</h3><p>You see every screen before it's built, and we adjust until it feels right.</p></div>
-<div className="st"><h3>Build</h3><p>You get a working preview early, so you can give feedback as it comes together.</p></div>
-<div className="st"><h3>Launch</h3><p>Your site goes live, you get everything you need to run it, and I stay one message away.</p></div></div></section>
+<div className="steps"><div className="rail" aria-hidden="true"><b></b></div>{h.processSteps.map((p, i) => <div key={i} className="st"><h3>{p.title}</h3><p>{p.text}</p></div>)}</div></section>
+<Testimonials />
+<section className="cmp" id="pricing"><h2 className="serif split">Starting prices</h2><div>
+<div className="cr hd"><span></span><span>What's included</span><span>Starting at</span></div>
+{packages.map(({ slug, entry: p }) => <div key={slug} className="cr"><span className="q">{p.name}<br /><span className="o">{p.timeline}</span>{p.featured && <><br /><span className="lab">Most popular</span></>}</span><span className="o">{p.included.join(', ')}</span><span className="z">{p.price}</span></div>)}</div></section>
 <section className="faq"><h2 className="serif split">Before you ask</h2><div>
-<details><summary>How much does a website cost?</summary><p>It depends on what you need. Share your goal and a rough budget in your brief and I'll tell you what's possible within it, before any work starts.</p></details>
-<details><summary>How long does it take?</summary><p>It depends on the size of the project. You get a timeline with your plan, so you know the launch date up front.</p></details>
-<details><summary>Is my project too small?</summary><p>No. A single landing page is a great place to start, and it can grow with your business.</p></details>
-<details><summary>What do you need from me?</summary><p>Your goal, any brand files and text you already have, a rough budget and a date.</p></details>
-<details><summary>Can you fix a site I already have?</summary><p>Send the link and describe what is wrong or missing. I'll tell you honestly whether to repair it or rebuild it.</p></details>
-<details><summary>Do you work with clients outside Tacloban?</summary><p>Yes. Everything can be done online, wherever you are.</p></details></div></section>
+{faq.map(({ slug, entry: q }) => <details key={slug}><summary>{q.question}</summary><p>{q.answer}</p></details>)}</div></section>
 <section className="gw"><img src="/img/logo-black.png" alt="ZANKAI" /><p>Designed, coded and launched under one name.</p></section>
-<section id="contact" className="inv"><h2 className="serif split">Let's build it.</h2><p className="csub">Tell me what you need in a few lines. For more detail, use the <a href="/contact">full project brief</a>.</p>
+<section id="contact" className="inv"><h2 className="serif split">{h.ctaHeading}</h2><p className="csub">{h.ctaText} For more detail, use the <a href="/contact">full project brief</a>.</p>
 <form id="f" method="post"><label>Your name<input name="n" required autoComplete="name" /></label><label>Your email<input name="e" type="email" required autoComplete="email" /></label>
 <label className="full">What are we building?<textarea name="m" rows={2} required></textarea></label><button className="btn mag">{process.env.NEXT_PUBLIC_FORM_ENDPOINT ? "Send project brief" : "Copy project brief"}</button><p id="out" role="status"></p></form>
 </section>
-<footer className="ft"><img src="/img/logo-black.png" alt="ZANKAI" /><div className="lab"><span>Web design, development and software</span><span>Tacloban, Philippines</span><a href="/work">Work</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><a href="#top"><span className="roll"><span data-t="Back to top">Back to top</span></span></a></div></footer>
+<footer className="ft"><img src="/img/logo-black.png" alt="ZANKAI" /><div className="lab"><span>Web design, development and software</span><span>{s.location}</span><a href="/work">Work</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><ContactLinks s={s} /><a href="#top"><span className="roll"><span data-t="Back to top">Back to top</span></span></a></div></footer>
 
     </>
   );

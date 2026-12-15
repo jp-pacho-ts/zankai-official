@@ -1,0 +1,65 @@
+heroLines:
+  - A website
+  - that works
+  - as hard as you.
+subheading: >-
+  Design, development and launch from one developer. You talk directly to the person building your site, from the
+  first idea to launch day and after.
+whyText: >-
+  Agencies pass your project from sales to design to code, and something gets lost at every hand-off. Here, one person
+  plans it, designs it, builds it and keeps it running. You always know who to message.
+compareRows:
+  - question: Who you talk to
+    agency: An account manager who passes it on
+    zankai: The developer building your site
+  - question: Asking for a change
+    agency: A ticket, a queue, a meeting
+    zankai: One message, handled directly
+  - question: Who knows your project
+    agency: Several people, each a piece
+    zankai: One person, all of it
+  - question: After launch
+    agency: A support desk that is new to your site
+    zankai: The person who wrote the code
+serviceSummaries:
+  - title: Web design
+    text: >-
+      A look that makes your business feel trustworthy at first glance. You approve every screen before any code is
+      written.
+    points:
+      - Phone-first layouts
+      - Clickable preview to review
+      - Brand colours and type applied
+  - title: Websites
+    text: >-
+      Fast sites that work on every phone and help customers find you in search, from one landing page to a full
+      online store.
+    points:
+      - Business sites and landing pages
+      - Online stores
+      - Search basics set up
+  - title: Software
+    text: >-
+      Tools that take repetitive work off your plate: bookings, inventory, dashboards and connections between the apps
+      you already use.
+    points:
+      - Dashboards and admin panels
+      - Booking and inventory systems
+      - Connections to the tools you use
+  - title: Support
+    text: Changes, fixes and new features after launch, handled by the person who built it.
+    points:
+      - Fixes and updates
+      - New features as you grow
+      - Hosting help
+processSteps:
+  - title: Talk
+    text: Tell me about your business, your customers, your budget and your deadline.
+  - title: Design
+    text: You see every screen before it's built, and we adjust until it feels right.
+  - title: Build
+    text: You get a working preview early, so you can give feedback as it comes together.
+  - title: Launch
+    text: Your site goes live, you get everything you need to run it, and I stay one message away.
+ctaHeading: Let's build it.
+ctaText: Tell me what you need in a few lines.

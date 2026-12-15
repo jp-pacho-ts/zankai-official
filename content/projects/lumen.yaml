@@ -1,0 +1,12 @@
+name: Lumen Café
+type: Booking system
+brief: >-
+  A café that was taking table bookings over chat. The brief: let guests pick a day and a time on their own and see
+  their booking straight away.
+designedFor: Guests on their phones
+includes: Calendar, time slots, booking summary
+images: []
+url: lumencafe.ph/book
+liveUrl: ''
+isSample: true
+order: 2

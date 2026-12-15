@@ -1,0 +1,12 @@
+name: Northline Admin
+type: Dashboard
+brief: >-
+  The team behind Northline wanted to see orders and sales without exporting spreadsheets. The brief: one screen with
+  the numbers that matter this week.
+designedFor: A small team, on desktop
+includes: Order count, revenue, customer stats, weekly chart
+images: []
+url: admin.northline.shop
+liveUrl: ''
+isSample: true
+order: 3

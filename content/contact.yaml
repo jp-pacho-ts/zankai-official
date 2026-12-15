@@ -1,0 +1,18 @@
+intro: >-
+  Answer a few quick questions about your project. It takes about two minutes, and the more you share, the more useful
+  my first reply will be.
+budgetOptions:
+  - Under ₱50,000
+  - ₱50,000 to ₱150,000
+  - Over ₱150,000
+  - Not sure yet
+timelineOptions:
+  - As soon as possible
+  - In 1 to 2 months
+  - Later this year
+  - Not sure yet
+nextSteps:
+  - title: We talk it through
+    text: A short call or chat about goals, timing and budget.
+  - title: You get a plan
+    text: What will be built, when it will be ready, and what it costs.

@@ -1,0 +1,10 @@
+name: Online store
+price: ₱60,000
+included:
+  - Product pages, cart and checkout
+  - Online payments set up
+  - Admin to manage products and orders
+  - Handover guide
+timeline: 5 to 8 weeks
+featured: false
+order: 3
