@@ -38,8 +38,15 @@ npm run start
   directly, so it is a good candidate for refactoring into React components over time.
 - **`reactStrictMode` is off** so the animations do not start twice in development.
 - **Contact details:** add your email, Messenger or Instagram in `lib/contact.js` (the `CONTACT` object). They appear on
-  the Contact page once filled in. The brief form copies to the clipboard; to receive submissions, connect a form service
-  (for example Formspree or Web3Forms) or add a Next.js route handler.
+  the Contact page once filled in.
+- **Receiving briefs:** create a free form at formspree.io and set `NEXT_PUBLIC_FORM_ENDPOINT` to its URL (see
+  `.env.example`). Both the home and Contact forms then send briefs to your inbox. Without it they copy the brief to the
+  clipboard. The value is baked in at build time, so rebuild after changing it.
+- **Site address:** set `NEXT_PUBLIC_SITE_URL` to the live domain so the sitemap, robots.txt and share previews use
+  it (Vercel fills this in automatically).
+- **Tests:** `npm test` runs the brief sender tests.
+- `package.json` pins PostCSS to a patched version through `overrides`. Next 15 ships an older copy with a security
+  advisory; remove the override after upgrading Next.
 
 ## Deploy
 

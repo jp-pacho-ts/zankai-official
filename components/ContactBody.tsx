@@ -13,7 +13,7 @@ export default function ContactBody() {
 <div className="meta lab"><span>Contact</span><span>Tacloban, Philippines, <span className="clk"></span></span><span>Taking new projects</span></div>
 <h1 className="serif"><span className="mask"><span>Let's</span></span><span className="mask r"><span>build</span></span><span className="mask"><span>something.</span></span></h1>
 <div className="hb"><p className="up">Answer a few quick questions about your project. It takes about two minutes, and the more you share, the more useful my first reply will be.</p><a className="btn up" href="#brief">Write your brief</a></div></section>
-<section className="sec brief" id="brief"><form id="f" noValidate>
+<section className="sec brief" id="brief"><form id="f" method="post" noValidate>
 <fieldset className="rise"><legend>What do you need?</legend><label className="chip"><input type="checkbox" name="need" value="Website" /><span>Website</span></label><label className="chip"><input type="checkbox" name="need" value="Online store" /><span>Online store</span></label><label className="chip"><input type="checkbox" name="need" value="Web app or system" /><span>Web app or system</span></label><label className="chip"><input type="checkbox" name="need" value="Design only" /><span>Design only</span></label><label className="chip"><input type="checkbox" name="need" value="Help with an existing site" /><span>Help with an existing site</span></label></fieldset>
 <fieldset className="rise"><legend>Rough budget</legend><label className="chip"><input type="radio" name="budget" value="Under \u20b150,000" /><span>Under ₱50,000</span></label><label className="chip"><input type="radio" name="budget" value="\u20b150,000 to \u20b1150,000" /><span>₱50,000 to ₱150,000</span></label><label className="chip"><input type="radio" name="budget" value="Over \u20b1150,000" /><span>Over ₱150,000</span></label><label className="chip"><input type="radio" name="budget" value="Not sure yet" /><span>Not sure yet</span></label></fieldset>
 <fieldset className="rise"><legend>When do you need it?</legend><label className="chip"><input type="radio" name="when" value="As soon as possible" /><span>As soon as possible</span></label><label className="chip"><input type="radio" name="when" value="In 1 to 2 months" /><span>In 1 to 2 months</span></label><label className="chip"><input type="radio" name="when" value="Later this year" /><span>Later this year</span></label><label className="chip"><input type="radio" name="when" value="Not sure yet" /><span>Not sure yet</span></label></fieldset>
@@ -21,9 +21,9 @@ export default function ContactBody() {
 <label>Your name<input name="n" required autoComplete="name" /></label><label>Your email<input name="e" type="email" required autoComplete="email" /></label>
 <label className="full">Business name or current website (optional)<input name="b" /></label>
 <label className="full">Anything else I should know?<textarea name="m" rows={3}></textarea></label></div></fieldset>
-<button className="btn">Copy project brief</button><p id="out" role="status"></p></form>
+<button className="btn">{process.env.NEXT_PUBLIC_FORM_ENDPOINT ? "Send project brief" : "Copy project brief"}</button><p id="out" role="status"></p></form>
 <aside className="next rise"><h2>What happens next</h2><ol>
-<li><div><b>Send your brief</b><span>Copy it with the button and send it over.</span></div></li>
+<li><div><b>Send your brief</b><span>{process.env.NEXT_PUBLIC_FORM_ENDPOINT ? "Fill in the form and press send." : "Copy it with the button and send it over."}</span></div></li>
 <li><div><b>We talk it through</b><span>A short call or chat about goals, timing and budget.</span></div></li>
 <li><div><b>You get a plan</b><span>What will be built, when it will be ready, and what it costs.</span></div></li></ol>
 <div id="direct" className="t" hidden><span className="lab" style={{"color":"#aaa"}}>Send it to</span></div>

@@ -77,8 +77,8 @@ export default function HomeBody() {
 <details><summary>Do you work with clients outside Tacloban?</summary><p>Yes. Everything can be done online, wherever you are.</p></details></div></section>
 <section className="gw"><img src="/img/logo-black.png" alt="ZANKAI" /><p>Designed, coded and launched under one name.</p></section>
 <section id="contact" className="inv"><h2 className="serif split">Let's build it.</h2><p className="csub">Tell me what you need in a few lines. For more detail, use the <a href="/contact">full project brief</a>.</p>
-<form id="f"><label>Your name<input name="n" required autoComplete="name" /></label><label>Your email<input name="e" type="email" required autoComplete="email" /></label>
-<label className="full">What are we building?<textarea name="m" rows={2} required></textarea></label><button className="btn mag">Copy project brief</button><p id="out" role="status"></p></form>
+<form id="f" method="post"><label>Your name<input name="n" required autoComplete="name" /></label><label>Your email<input name="e" type="email" required autoComplete="email" /></label>
+<label className="full">What are we building?<textarea name="m" rows={2} required></textarea></label><button className="btn mag">{process.env.NEXT_PUBLIC_FORM_ENDPOINT ? "Send project brief" : "Copy project brief"}</button><p id="out" role="status"></p></form>
 </section>
 <footer className="ft"><img src="/img/logo-black.png" alt="ZANKAI" /><div className="lab"><span>Web design, development and software</span><span>Tacloban, Philippines</span><a href="/work">Work</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><a href="#top"><span className="roll"><span data-t="Back to top">Back to top</span></span></a></div></footer>
 
