@@ -21,6 +21,7 @@
   --kui-color-foreground-neutral: light-dark(#18181b, #fafafa);
   --kui-color-foreground-neutral-emphasis: light-dark(#09090b, #fff);
   --kui-color-foreground-neutral-secondary: light-dark(#63636b, #a1a1aa);
+  --kui-color-foreground-neutral-tertiary: light-dark(#63636b, #a1a1aa);
   --kui-color-border-neutral: light-dark(#e4e4e7, #27272a);
   --kui-color-border-muted: light-dark(#e4e4e7, #27272a);
   --kui-color-alias-border-idle: light-dark(#d4d4d8, #3f3f46);
@@ -32,6 +33,12 @@
   --kui-color-scale-indigo9: light-dark(#18181b, #fafafa);
   --kui-color-scale-indigo10: light-dark(#3f3f46, #d4d4d8);
 }
+/* Finger-sized controls on touch screens. */
+@media (pointer: coarse) {
+  .kui-theme.kui-theme { --kui-size-element-regular: 44px; }
+  .kui\:ListViewItem-draghandle { position: relative; }
+  .kui\:ListViewItem-draghandle::before { content: ''; position: absolute; inset: -14px -8px; }
+}
 
 /* Buttons: pills that turn to glass on hover, like .btn on the website. */
 :root.kui-theme :is(.kui\:Button, .kui\:ActionButton) { border-radius: 99px; }
@@ -40,6 +47,13 @@
   border: 1px solid transparent;
   font-weight: 600;
 }
+/* Outlined buttons (Add, Regenerate): dark text, so they don't look disabled. */
+:root.kui-theme .kui\:ActionButton:not([data-prominence=low], :disabled) { color: var(--kui-color-foreground-neutral); }
+:root.kui-theme .kui\:ActionButton:not([data-prominence=low], :disabled) .kui\:Text { color: inherit; font-weight: 600; }
+#keystatic-main-panel form .kui\:ActionButton:not([data-prominence=low]):has(> .kui\:ActionButton-text:only-child) { padding-inline: 16px; }
+/* Delete, found by its bin icon, stands apart from the other header actions. */
+:root.kui-theme #keystatic-main-panel > header [role=toolbar] > button:has(path[d^='M3 6h18M19 6v14']) { margin-inline: 12px; color: light-dark(#c81e2b, #ff8087); }
+:root.kui-theme #keystatic-main-panel > header [role=toolbar] > button path[d^='M3 6h18M19 6v14'] { stroke: light-dark(#c81e2b, #ff8087); }
 @media (hover: hover) {
   :root.kui-theme :is(.kui\:Button[data-tone=accent][data-prominence=high], .kui\:ActionButton):hover:not(:disabled) {
     background: linear-gradient(180deg, light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .22)), transparent 55%) var(--glass);
@@ -52,7 +66,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :root.kui-theme :is(.kui\:Button, .kui\:ActionButton) {
-    transition: background .45s cubic-bezier(.2, .8, .2, 1), color .3s, border-color .45s, box-shadow .45s, transform .35s cubic-bezier(.2, .8, .2, 1);
+    transition: background .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s cubic-bezier(.2, .8, .2, 1);
   }
   :root.kui-theme :is(.kui\:Button, .kui\:ActionButton):active { transform: scale(.95); }
 }
@@ -71,11 +85,16 @@
   border-color: #000;
 }
 :root.kui-theme nav a[href^='/keystatic']::before { content: none; }
-:root.kui-theme nav a[href^='/keystatic'] > div { margin-inline: 12px; padding-inline: 14px; border-radius: 99px; }
+:root.kui-theme nav a[href^='/keystatic'] > div { margin-inline: 12px 0; padding-inline: 14px; border-radius: 99px; }
+:root.kui-theme nav:has(> ul > li > a[href='/keystatic']) h3 { margin-inline-start: 2px; }
+:root.kui-theme nav > ul > li:has(> a[href='/keystatic']) + li { margin-top: 32px; }
 :root.kui-theme nav a[href^='/keystatic'][aria-current=page] > div { background: #fff; }
 :root.kui-theme nav a[href^='/keystatic'][aria-current=page] .kui\:Text { color: #000; font-weight: 600; }
 /* The wordmark already says the name. */
 img[src='/img/logo-white.png'] + .kui\:Text { display: none; }
+
+/* Keystatic's layout is 4px too tall, which let whole screens scroll up by that much. */
+div:has(> [data-split-pane]) { overflow: clip; }
 
 /* Header: frosted glass that the page scrolls under. */
 :root.kui-theme #keystatic-main-panel > header {
@@ -88,14 +107,32 @@ img[src='/img/logo-white.png'] + .kui\:Text { display: none; }
 @media (max-width: 739px) { #keystatic-main-panel { --bar: 48px; } }
 #keystatic-main-panel > header :is(h1, nav[aria-label=Breadcrumbs]) { font-weight: 800; letter-spacing: -.03em; }
 #keystatic-main-panel > header h1 { font-size: 1.35rem; }
+@media (max-width: 739px) {
+  #keystatic-main-panel > header h1 { font-size: 1.15rem; }
+  :root.kui-theme #keystatic-main-panel > header .kui\:Button[data-tone=accent][data-prominence=high] { padding-inline: 14px; }
+  /* Leaves room for the header buttons, so Save stays on screen. */
+  #keystatic-main-panel > header nav[aria-label=Breadcrumbs] { min-width: 0; }
+  #keystatic-main-panel > header .kui\:Breadcrumbs-item:last-child { max-width: calc(100vw - 268px); overflow: hidden; }
+  #keystatic-main-panel > header .kui\:Breadcrumbs-item:last-child > .kui\:Breadcrumbs-link { display: block; overflow: hidden; text-overflow: ellipsis; }
+}
 #keystatic-main-panel > header + [data-scrollable],
 #keystatic-main-panel > header + form > [data-scrollable] { margin-top: calc(-1 * var(--bar)); padding-top: var(--bar); scroll-padding-top: calc(var(--bar) + 20px); }
 #keystatic-main-panel > header + form > [data-scrollable] { height: calc(100% + var(--bar)); }
 
-/* Dashboard cards lift on hover. */
+/* Dashboard cards run as wide as the header, and lift on hover. */
+#keystatic-main-panel div:has(> div > section) { max-width: none; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #keystatic-main-panel section > div > div { transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+  #keystatic-main-panel section > div > div { transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
   #keystatic-main-panel section > div > div:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(0 0 0 / .45); }
+}
+
+/* Phone lists: the name and the next column only. Keystatic sets column widths inline, hence !important. */
+@media (max-width: 739px) {
+  :is(.kui\:TableView-header, .kui\:TableView-body > div, .kui\:TableView-body > div > div, .kui\:TableView-body [role=row]) { width: 100% !important; }
+  .kui\:TableView-body { overflow-x: hidden !important; }
+  [role=row] > div:is(:has(> [data-key^='@@']), :has(> [data-key^='@@slug']) + div + div ~ div) { display: none; }
+  [role=row] > div:has(> [data-key^='@@slug']) + div { left: 0 !important; width: 60% !important; }
+  [role=row] > div:has(> [data-key^='@@slug']) + div + div { left: 60% !important; width: 40% !important; }
 }
 
 /* The edit form sits in a centred card. */
