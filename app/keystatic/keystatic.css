@@ -88,6 +88,11 @@
 :root.kui-theme nav a[href^='/keystatic'] > div { margin-inline: 12px 0; padding-inline: 14px; border-radius: 99px; }
 :root.kui-theme nav:not([aria-label]) h3 { margin-inline-start: 2px; }
 :root.kui-theme nav:not([aria-label]) > ul > li:first-child + li { margin-top: 32px; }
+/* Laptop heights: smaller gaps between groups, so the whole menu fits without scrolling. */
+@media (max-height: 840px) {
+  :root.kui-theme nav:not([aria-label]) > ul > li:has(h3) { margin-block: 8px; }
+  :root.kui-theme nav:not([aria-label]) > ul > li:first-child + li { margin-top: 16px; }
+}
 :root.kui-theme nav a[href^='/keystatic'][aria-current=page] > div { background: #fff; }
 :root.kui-theme nav a[href^='/keystatic'][aria-current=page] .kui\:Text { color: #000; font-weight: 600; }
 /* Menu icons (Lucide). A new page or list in keystatic.config.ts needs a line here; without one it gets a dot. */
@@ -114,6 +119,10 @@ nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='ht
 }
 :root.kui-theme nav:not([aria-label]) a[aria-current=page] > div::before { background: #000; }
 
+/* Short screens: a thin dark scrollbar, and none on the icon strip, where it would cover the icons. */
+:where([data-split-pane=primary], #keystatic-side-panel) div:has(> nav) { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
+[data-split-view-collapsed] div:has(> nav) { scrollbar-width: none; }
+
 /* Closing the sidebar leaves a strip of icons. The names stay in place, unseen, for screen readers and hover tips. */
 :root.kui-theme #keystatic-main-panel > header button[aria-label='Open app navigation'] { display: inline-flex !important; }
 :root.kui-theme [data-split-pane=primary][data-split-view-collapsed] { visibility: visible; width: 64px; }
@@ -121,10 +130,11 @@ nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='ht
 :root.kui-theme [data-split-view-collapsed] nav a[href^='/keystatic'] > div { padding-inline: 12px; }
 :root.kui-theme [data-split-view-collapsed] nav a[href^='/keystatic'] > div::before { margin: 0; }
 :root.kui-theme [data-split-view-collapsed] nav a :is(.kui\:Text, .kui\:Text > [title]) { position: absolute; inset: 0; z-index: 1; opacity: 0; }
-:root.kui-theme [data-split-view-collapsed] nav h3 { height: 1px; margin: 0 8px 12px 20px; padding: 0; overflow: hidden; background: #2e2e33; font-size: 0; }
+:root.kui-theme [data-split-view-collapsed] nav h3 { height: 1px; margin: 8px 8px 8px 20px; padding: 0; overflow: hidden; background: #2e2e33; font-size: 0; }
 
 /* The theme button sits beside the logo in local development only. */
 [data-split-view-collapsed] div:has(> img[src='/img/logo-white.png']) + button { display: none; }
+:root.kui-theme [data-split-view-collapsed] nav:not([aria-label]) > ul > li:nth-child(n) { margin-block: 0; }
 [data-split-view-collapsed] div:has(> nav) + div { flex-direction: column-reverse; padding-inline: 0; }
 :root.kui-theme [data-split-view-collapsed] button[aria-label='User menu'] { flex: none; width: 36px; padding: 0 6px; }
 [data-split-view-collapsed] button[aria-label='User menu'] div:has(> .kui\:Text) { display: none; }
