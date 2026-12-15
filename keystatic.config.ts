@@ -22,7 +22,7 @@ export default config({
     navigation: {
       Pages: ['home', 'about', 'contact'],
       'Services and prices': ['services', 'packages', 'faq'],
-      Portfolio: ['projects', 'testimonials'],
+      Portfolio: ['projects', 'testimonials', 'partners'],
       Settings: ['settings', 'seo'],
     },
   },
@@ -121,6 +121,15 @@ export default config({
         business: text('Business'),
         photo: fields.image({ label: 'Photo', directory: 'public/img/testimonials', publicPath: '/img/testimonials/' }),
         project: fields.relationship({ label: 'Project', collection: 'projects' }),
+      },
+    }),
+    partners: collection({
+      label: 'Partners', path: 'content/partners/*', slugField: 'name', columns: ['name', 'url', 'order'],
+      schema: {
+        name: fields.slug({ name: { label: 'Name' }, slug }),
+        logo: fields.image({ label: 'Logo', description: 'A dark or coloured logo on a transparent background (PNG or SVG). Without one, the name shows instead.', directory: 'public/img/partners', publicPath: '/img/partners/' }),
+        url: fields.url({ label: 'Website', description: 'Optional. e.g. https://example.com' }),
+        order,
       },
     }),
     faq: collection({

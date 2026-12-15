@@ -71,18 +71,18 @@
   :root.kui-theme :is(.kui\:Button, .kui\:ActionButton):active { transform: scale(.95); }
 }
 
-/* Sidebar (and its phone drawer): black with the white wordmark, like the website's menu. */
+/* Sidebar (and its phone drawer): light grey in light mode, black like the website's menu in dark mode. */
 :root.kui-theme :is([data-split-pane=primary], #keystatic-side-panel) {
-  color-scheme: dark;
-  --kui-color-background-surface: #000;
-  --kui-color-background-canvas: #000;
-  --kui-color-foreground-neutral: #b4b4bb;
-  --kui-color-foreground-neutral-secondary: #8e8e96;
-  --kui-color-alias-foreground-idle: #d4d4d8;
-  --kui-color-alias-background-hovered: rgb(255 255 255 / .1);
-  --kui-color-alias-background-pressed: rgb(255 255 255 / .18);
-  background: #000;
-  border-color: #000;
+  --side: light-dark(#f4f4f5, #000);
+  --kui-color-background-surface: var(--side);
+  --kui-color-background-canvas: var(--side);
+  --kui-color-foreground-neutral: light-dark(#3f3f46, #b4b4bb);
+  --kui-color-foreground-neutral-secondary: light-dark(#63636b, #8e8e96);
+  --kui-color-alias-foreground-idle: light-dark(#3f3f46, #d4d4d8);
+  --kui-color-alias-background-hovered: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .1));
+  --kui-color-alias-background-pressed: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .18));
+  background: var(--side);
+  border-color: var(--side);
 }
 :root.kui-theme nav a[href^='/keystatic']::before { content: none; }
 :root.kui-theme nav a[href^='/keystatic'] > div { margin-inline: 12px 0; padding-inline: 14px; border-radius: 99px; }
@@ -93,8 +93,11 @@
   :root.kui-theme nav:not([aria-label]) > ul > li:has(h3) { margin-block: 8px; }
   :root.kui-theme nav:not([aria-label]) > ul > li:first-child + li { margin-top: 16px; }
 }
-:root.kui-theme nav a[href^='/keystatic'][aria-current=page] > div { background: #fff; }
-:root.kui-theme nav a[href^='/keystatic'][aria-current=page] .kui\:Text { color: #000; font-weight: 600; }
+@media (max-height: 840px) and (pointer: fine) {
+  nav:not([aria-label]) { --kui-size-element-regular: 32px; }
+}
+:root.kui-theme nav a[href^='/keystatic'][aria-current=page] > div { background: light-dark(#18181b, #fff); }
+:root.kui-theme nav a[href^='/keystatic'][aria-current=page] .kui\:Text { color: light-dark(#fff, #000); font-weight: 600; }
 /* Menu icons (Lucide). A new page or list in keystatic.config.ts needs a line here; without one it gets a dot. */
 nav:not([aria-label]) > ul > li:first-child > a { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='9' x='3' y='3' rx='1'/%3E%3Crect width='7' height='5' x='14' y='3' rx='1'/%3E%3Crect width='7' height='9' x='14' y='12' rx='1'/%3E%3Crect width='7' height='5' x='3' y='16' rx='1'/%3E%3C/svg%3E"); }
 nav a[href$='/singleton/home'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpath d='M9 22V12h6v10'/%3E%3C/svg%3E"); }
@@ -105,6 +108,7 @@ nav a[href$='/collection/packages'] { --icon: url("data:image/svg+xml,%3Csvg xml
 nav a[href$='/collection/faq'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01'/%3E%3C/svg%3E"); }
 nav a[href$='/collection/projects'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E"); }
 nav a[href$='/collection/testimonials'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 12a2 2 0 0 0 2-2V8H8M14 12a2 2 0 0 0 2-2V8h-2'/%3E%3C/svg%3E"); }
+nav a[href$='/collection/partners'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E"); }
 nav a[href$='/singleton/settings'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/%3E%3C/svg%3E"); }
 nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); }
 :root.kui-theme nav:not([aria-label]) a[href^='/keystatic'] > div { position: relative; }
@@ -117,10 +121,10 @@ nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='ht
   background: var(--kui-color-foreground-neutral);
   mask: var(--icon, radial-gradient(#000 3px, transparent 4px)) center / contain no-repeat;
 }
-:root.kui-theme nav:not([aria-label]) a[aria-current=page] > div::before { background: #000; }
+:root.kui-theme nav:not([aria-label]) a[aria-current=page] > div::before { background: light-dark(#fff, #000); }
 
-/* Short screens: a thin dark scrollbar, and none on the icon strip, where it would cover the icons. */
-:where([data-split-pane=primary], #keystatic-side-panel) div:has(> nav) { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
+/* Short screens: a thin scrollbar, and none on the icon strip, where it would cover the icons. */
+:where([data-split-pane=primary], #keystatic-side-panel) div:has(> nav) { scrollbar-width: thin; scrollbar-color: light-dark(#c4c4ca, #3f3f46) transparent; }
 [data-split-view-collapsed] div:has(> nav) { scrollbar-width: none; }
 
 /* Closing the sidebar leaves a strip of icons. The names stay in place, unseen, for screen readers and hover tips. */
@@ -130,7 +134,7 @@ nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='ht
 :root.kui-theme [data-split-view-collapsed] nav a[href^='/keystatic'] > div { padding-inline: 12px; }
 :root.kui-theme [data-split-view-collapsed] nav a[href^='/keystatic'] > div::before { margin: 0; }
 :root.kui-theme [data-split-view-collapsed] nav a :is(.kui\:Text, .kui\:Text > [title]) { position: absolute; inset: 0; z-index: 1; opacity: 0; }
-:root.kui-theme [data-split-view-collapsed] nav h3 { height: 1px; margin: 8px 8px 8px 20px; padding: 0; overflow: hidden; background: #2e2e33; font-size: 0; }
+:root.kui-theme [data-split-view-collapsed] nav h3 { height: 1px; margin: 8px 8px 8px 20px; padding: 0; overflow: hidden; background: light-dark(#d4d4d8, #2e2e33); font-size: 0; }
 
 /* The theme button sits beside the logo in local development only. */
 [data-split-view-collapsed] div:has(> img[src='/img/logo-white.png']) + button { display: none; }
@@ -146,6 +150,8 @@ nav a[href$='/singleton/seo'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='ht
 /* Copy entry and Paste entry, in the header and in its phone menu. */
 .kui-theme :is([role=toolbar] > button, [role=menuitem]):has(path[d^='M8 4H6a2 2 0 0 0-2 2v14']) { display: none; }
 
+/* The white wordmark turns black on the light sidebar. */
+img[src='/img/logo-white.png'] { mix-blend-mode: difference; }
 /* The wordmark already says the name. */
 img[src='/img/logo-white.png'] + .kui\:Text { display: none; }
 

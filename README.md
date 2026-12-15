@@ -50,7 +50,7 @@ npm run start
 
 ## Editing content
 
-Text, prices, projects, testimonials, the FAQ and SEO titles live in `content/` as YAML files, edited through
+Text, prices, projects, testimonials, partners, the FAQ and SEO titles live in `content/` as YAML files, edited through
 [Keystatic](https://keystatic.com) at `/keystatic`. Pages read them at build time, so the site stays fully static.
 
 - **Log in:** go to `https://<your-site>/keystatic` and choose "Log in with GitHub". Any GitHub account with write
@@ -64,7 +64,7 @@ Notes:
 - Hero headlines need exactly 3 lines and the home process exactly 4 steps (the animations expect them).
 - The three sample projects (`northline`, `lumen`, `admin`) keep their interactive demos. Any other project shows its
   screenshots in the laptop and phone frames. Upload a 16:10 desktop shot first and, optionally, a tall phone shot.
-- Testimonials stay hidden until you add one.
+- Testimonials and Partners stay hidden until you add one.
 
 **One-time GitHub setup** (already done if the four `KEYSTATIC_*` variables are set in Railway):
 1. Locally, set `storage` in `keystatic.config.ts` to `{ kind: 'github', repo: 'jp-pacho-ts/zankai-official' }` for

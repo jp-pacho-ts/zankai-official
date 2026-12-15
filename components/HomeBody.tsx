@@ -1,6 +1,7 @@
 /* Generated from the original static markup; edit freely. Text comes from content/ (edit it at /keystatic). */
 import { reader, settings, sorted } from '@/app/content';
 import ContactLinks from './ContactLinks';
+import Partners from './Partners';
 import Testimonials from './Testimonials';
 
 export default async function HomeBody() {
@@ -62,6 +63,7 @@ export default async function HomeBody() {
 <section id="process"><div className="pin"><span className="lab">From first message to launch, in four steps</span><div className="dig" aria-hidden="true"><div><span>01</span><span>02</span><span>03</span><span>04</span></div></div></div>
 <div className="steps"><div className="rail" aria-hidden="true"><b></b></div>{h.processSteps.map((p, i) => <div key={i} className="st"><h3>{p.title}</h3><p>{p.text}</p></div>)}</div></section>
 <Testimonials />
+<Partners />
 <section className="cmp" id="pricing"><h2 className="serif split">Starting prices</h2><div>
 <div className="cr hd"><span></span><span>What's included</span><span>Starting at</span></div>
 {packages.map(({ slug, entry: p }) => <div key={slug} className="cr"><span className="q">{p.name}<br /><span className="o">{p.timeline}</span>{p.featured && <><br /><span className="lab">Most popular</span></>}</span><span className="o">{p.included.join(', ')}</span><span className="z">{p.price}</span></div>)}</div></section>
