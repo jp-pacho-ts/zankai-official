@@ -18,7 +18,7 @@ export default config({
     ? { kind: 'local' }
     : { kind: 'github', repo: 'jp-pacho-ts/zankai-official' },
   ui: {
-    brand: { name: 'ZANKAI', mark: () => createElement('img', { src: '/icon', alt: '', width: 24, height: 24, style: { borderRadius: 6 } }) },
+    brand: { name: 'ZANKAI', mark: () => createElement('img', { src: '/img/logo-white.png', alt: 'ZANKAI', width: 112 }) },
     navigation: {
       Pages: ['home', 'about', 'contact'],
       'Services and prices': ['services', 'packages', 'faq'],
