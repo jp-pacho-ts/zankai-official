@@ -1,13 +1,13 @@
 import { sorted } from '@/app/content';
 
-/* Partner logos on the home page. Invites partners until the first one is added in /keystatic.
+/* Past clients, shown as partners on the home page. Invites the first one until it is added in /keystatic.
    .cmp and .cr bring the sticky heading, the lines and the reveal (lib/home.js). */
 export default async function Partners() {
   const list = await sorted('partners');
   if (!list.length) return (
     <section className="cmp" id="partners"><h2 className="serif split">Partners</h2><div>
-      <div className="cr ptn">Run an agency or a studio? Let's team up on websites and software for your clients.</div>
-      <a className="btn mag" href="#contact">Become a partner</a>
+      <div className="cr ptn">Every client becomes a partner. After launch, your business gets featured here. Yours could be the first.</div>
+      <a className="btn mag" href="#contact">Start a project</a>
     </div></section>
   );
   return (
